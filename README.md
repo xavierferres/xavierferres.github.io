@@ -1,6 +1,8 @@
 # Xavier Ferrés
 
-Personal website built from Markdown and published through GitHub Pages.
+[xavierferres.github.io](https://xavierferres.github.io/) · [RSS feed](https://xavierferres.github.io/feed.xml)
+
+GitHub Actions builds this website from Markdown and publishes it to GitHub Pages.
 
 ## Publishing
 
