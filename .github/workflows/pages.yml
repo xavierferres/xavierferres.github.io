@@ -28,11 +28,8 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - uses: actions/configure-pages@v5
-        id: pages
-      - name: Build pages and RSS
-        env:
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-        run: python _source/build.py --url "$SITE_URL" --output _site
+      - name: Build pages
+        run: python _source/build.py --output _site
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

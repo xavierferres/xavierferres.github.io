@@ -1,6 +1,6 @@
 # Xavier Ferrés
 
-[xavierferres.github.io](https://xavierferres.github.io/) · [RSS feed](https://xavierferres.github.io/feed.xml)
+[xavierferres.github.io](https://xavierferres.github.io/)
 
 GitHub Actions builds this website from Markdown and publishes it to GitHub Pages.
 
@@ -10,7 +10,7 @@ Add a file named `YYYY-MM-DD-short-title.md` to `_source/posts/`. Use a unique s
 
 Put `# ` followed by the title on the first line and the topic on the second line. Leave one blank line, then write the post in Markdown. Store charts and downloads in `assets/` and link to them from the post using paths such as `../assets/chart.png`. Edit the About page in `_source/about.md`.
 
-A push to `main` triggers a build of the site and RSS feed. All files in the repository are public. Keep drafts and confidential data outside the repository.
+A push to `main` triggers a build of the site. All files in the repository are public. Keep drafts and confidential data outside the repository.
 
 ## Local preview
 

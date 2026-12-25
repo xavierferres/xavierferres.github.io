@@ -1,8 +1,6 @@
 """Build the portable static site. Run with python3 -B _source/build.py."""
-from datetime import date, datetime, timezone
-from email.utils import format_datetime
+from datetime import date
 from html import escape as e
-from xml.etree import ElementTree as ET
 import argparse
 from markdown_it import MarkdownIt
 from pathlib import Path
@@ -13,10 +11,8 @@ import shutil
 ROOT = Path(__file__).resolve().parents[1]
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--url', default='http://127.0.0.1:8765')
 parser.add_argument('--output', type=Path, default=ROOT)
 args = parser.parse_args()
-base = args.url.rstrip('/')
 out = args.output.resolve()
 out.mkdir(exist_ok=True, parents=True)
 if out != ROOT:
@@ -39,7 +35,7 @@ for path in sorted((ROOT/'_source/posts').glob('*.md'), reverse=True):
     html = md.render(text)
     posts.append(dict(slug=slug, title=title.removeprefix('# '), topic=topic, day=day,
                       date=day.strftime('%B ')+str(day.day)+day.strftime(', %Y'),
-                      html=html, intro=text.strip().split('\n\n')[0]))
+                      html=html))
 
 def page(file, title, main):
     rel = '../' if '/' in file else ''
@@ -55,7 +51,6 @@ def page(file, title, main):
   <title>{e(fulltitle)}</title>
   <meta name="description" content="{e(title or description)}">
   <link rel="icon" href="{rel}assets/mark.svg" type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title="{name}" href="{rel}feed.xml">
   <link rel="stylesheet" href="{rel}assets/site.css">
   {script}
 </head>
@@ -64,7 +59,6 @@ def page(file, title, main):
     <a class="name" href="{rel}index.html"><img width="36" height="32" alt="" src="{rel}assets/mark.svg">{name}</a>
     <nav aria-label="Main">
       <a href="{rel}about.html"{active}>About</a>
-      <a class="feed" href="{rel}feed.xml" aria-label="RSS feed"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="2.6" cy="13.4" r="1.7" fill="currentColor"/><path d="M1 7a8 8 0 0 1 8 8M1 1.5A13.5 13.5 0 0 1 14.5 15" stroke="currentColor" stroke-width="1.9"/></svg><span class="rss-label">RSS</span></a>
     </nav>
   </div></header>
   <main class="wrap">
@@ -93,17 +87,13 @@ archive = f'''<div class="heading">
     <ul class="archive">{items}</ul>'''
 if not posts:
     archive = '''<div class="heading"><h1>Posts</h1></div>
-    <p class="empty">No posts yet. <a href="feed.xml">Subscribe via RSS</a> to get the first one.</p>'''
+    <p class="empty">No posts yet.</p>'''
 page('index.html', '', archive)
 page('about.html', 'About', f'''<article class="about">
   <h1>About {name}</h1>
   {md.render((ROOT/'_source/about.md').read_text())}
   <p><a href="index.html">← Home</a></p>
 </article>''')
-feed = ET.Element('rss', version='2.0')
-channel = ET.SubElement(feed,'channel')
-for key, value in [('title',name), ('link',base+'/'), ('description',description), ('language','en')]:
-    ET.SubElement(channel,key).text = value
 for i,p in enumerate(posts):
     newer = f'<a href="{posts[i-1]["slug"]}.html" rel="prev">← Newer post</a>' if i else '<span></span>'
     older = f'<a href="{posts[i+1]["slug"]}.html" rel="next">Older post →</a>' if i+1<len(posts) else '<span></span>'
@@ -114,11 +104,4 @@ for i,p in enumerate(posts):
     {p['html']}
     </article>
     <nav class="pager" aria-label="Posts">{newer}<a href="../index.html">All posts</a>{older}</nav>''')
-    item = ET.SubElement(channel,'item')
-    url = base+'/'+file
-    when = format_datetime(datetime.combine(p['day'],datetime.min.time(),timezone.utc),usegmt=True)
-    for key, value in [('title',p['title']),('link',url),('guid',url),('pubDate',when),('category',p['topic']),('description',p['intro'])]:
-        ET.SubElement(item,key).text = value
-ET.indent(feed)
-ET.ElementTree(feed).write(out/'feed.xml', encoding='utf-8',xml_declaration=True)
-print(f'Built {len(posts)} posts and RSS for {base}')
+print(f'Built site with {len(posts)} posts')

@@ -27,7 +27,6 @@ a:hover { text-decoration: underline; color: #0b432f }
 nav { display: flex; align-items: center; gap: 25px; font-size: 16px }
 nav a { color: #393c41 }
 nav [aria-current] { color: var(--accent) }
-.feed { display: inline-flex; align-items: center; gap: 6px }
 main { flex: 1; padding-block: 34px 52px }
 h1, h2, h3, p, ul { margin: 0 }
 h1, h2, h3 { font-weight: 400; line-height: 1.24; text-wrap: pretty }
@@ -85,8 +84,6 @@ th:first-child, td:first-child { text-align: left }
   .pager { font-size: 14px; gap: 6px }
 }
 @media (max-width: 370px) {
-  nav .rss-label { display: none }
-  nav .feed { min-height: 32px; min-width: 20px }
   .name { font-size: 21px }
 }
 @media print {
@@ -96,7 +93,6 @@ th:first-child, td:first-child { text-align: left }
 }
 
 .empty { color: var(--muted); line-height: 1.65 }
-.empty a { text-decoration: underline }
 article img { max-width: 100%; height: auto }
 article { overflow-wrap: anywhere }
 article pre { overflow-x: auto }
