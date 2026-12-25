@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+.venv/
+/_site/
+/index.html
+/about.html
+/feed.xml
+/posts/
